@@ -1,0 +1,19 @@
+version: "3.8"
+
+services:
+  nextjs:
+    build:
+      context: .                # usa o Dockerfile da mesma pasta
+      dockerfile: Dockerfile
+    container_name: nextjs-frontend
+    ports:
+      - "3000:3000"             # acessa em http://localhost:3000
+    environment:
+      - NODE_ENV=production
+    networks:
+      - laravel                 # conecta à mesma rede do backend
+    restart: unless-stopped     # reinicia automaticamente se cair
+
+networks:
+  laravel:
+    external: true              # usa a network existente do backend
