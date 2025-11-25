@@ -39,7 +39,7 @@ function Login() {
         
         // Redireciona para a Home
         alert("Login realizado com sucesso!");
-        navigate("/home"); 
+        navigate("/"); 
       } else {
         // Mostra o erro que veio do Laravel ou um genérico
         setError(data.error || "E-mail ou senha incorretos.");

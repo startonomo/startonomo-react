@@ -1,0 +1,144 @@
+:root {
+  --primary-orange: #ff7f00;
+  --bg-gray: #e9ecef;     
+  --text-gray: #555;
+}
+
+.navbar-custom {
+  background-color: white;
+  border-bottom: 1px solid #ddd;
+  padding: 10px 0;
+}
+
+.nav-link-custom {
+  color: var(--primary-orange) !important;
+  font-weight: 500;
+  margin-right: 20px;
+  text-decoration: none;
+  cursor: pointer;
+  font-size: 1.1rem;
+}
+
+.nav-link-custom:hover {
+  text-decoration: underline;
+}
+
+.search-input {
+  background-color: #f0f0f0;
+  border: none;
+  border-radius: 20px 0 0 20px;
+  padding-left: 20px;
+}
+
+.search-input:focus {
+  background-color: #e8e8e8;
+  box-shadow: none;
+}
+
+.search-btn {
+  background-color: #f0f0f0;
+  border: none;
+  border-radius: 0 20px 20px 0;
+  color: var(--primary-orange);
+  padding-right: 15px;
+}
+
+.search-btn:hover {
+  background-color: #e8e8e8;
+  color: #e67300;
+}
+
+.hero-section {
+  /* Use uma imagem real aqui se tiver, senão usa esse placeholder */
+  background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://placehold.co/1200x300/555/white?text=Banner+Trabalho');
+  background-size: cover;
+  background-position: center;
+  height: 250px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.8);
+  margin-bottom: 30px;
+}
+
+.create-post-card {
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.btn-publish {
+  background-color: var(--primary-orange);
+  border: none;
+  padding: 8px 30px;
+  border-radius: 20px;
+  font-weight: bold;
+}
+
+.btn-publish:hover {
+  background-color: #e67300;
+}
+
+.btn-publish:disabled {
+  background-color: #ffb366;
+  cursor: not-allowed;
+}
+
+/* --- Cards de Post --- */
+.post-card {
+  background-color: var(--bg-gray);
+  border: none;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+  min-height: 150px; 
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.avatar-circle {
+  width: 50px;
+  height: 50px;
+  background-color: #d3d3d3; 
+  border-radius: 50%;
+  margin-right: 15px;
+}
+
+.user-name {
+  color: var(--primary-orange);
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.post-time {
+  color: #999;
+  font-size: 0.8rem;
+}
+
+.post-body {
+  flex-grow: 1;
+}
+
+.post-actions {
+  display: flex;
+  gap: 15px;
+}
+
+.action-btn {
+  background: none;
+  border: none;
+  color: #666;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 0;
+  transition: 0.2s;
+}
+
+.action-btn:hover {
+  color: var(--primary-orange);
+  transform: scale(1.1);
+}
