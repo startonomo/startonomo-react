@@ -7,4 +7,11 @@ services:
       dockerfile: Dockerfile
     container_name: startonomo-frontend
     ports:
-      - "3000:80"
+      - "3000:3000"
+    # O volume abaixo permite editar arquivos no Windows e ver no navegador
+    volumes:
+      - .:/app
+      - /app/node_modules
+    # Garante que a atualização automática (Hot Reload) funcione
+    environment:
+      - CHOKIDAR_USEPOLLING=true

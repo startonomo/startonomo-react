@@ -1,38 +1,20 @@
-# ============================
-# Stage 1 – Build do Vite
-# ============================
-FROM node:20-alpine AS build
+# Usar imagem leve do Node
+FROM node:20-alpine
 
+# Definir diretório de trabalho
 WORKDIR /app
 
-# Copiar package.json e package-lock.json primeiro para cache
+# Copiar arquivos de dependências
 COPY package*.json ./
 
-# Instalar TODAS as dependências (inclui bootstrap e react-router-dom)
+# Instalar dependências
 RUN npm install
 
-# Copiar o restante do projeto
+# Copiar o restante do código
 COPY . .
 
-# Construir o projeto (gera a pasta dist/)
-RUN npm run build
+# Expor a porta 3000 (onde o Vite roda)
+EXPOSE 3000
 
-
-
-# ============================
-# Stage 2 – Servindo no Nginx
-# ============================
-FROM nginx:alpine
-
-# Remover página default do nginx
-RUN rm -rf /usr/share/nginx/html/*
-
-# Copiar os arquivos gerados pelo Vite
-COPY --from=build /app/dist /usr/share/nginx/html
-
-# Copiar configuração customizada (correção para SPA com React Router)
-COPY nginx.conf /etc/nginx/conf.d/default.conf
-
-EXPOSE 80
-
-CMD ["nginx", "-g", "daemon off;"]
+# Comando para iniciar em modo de desenvolvimento
+CMD ["npm", "run", "dev"]
