@@ -1,50 +1,40 @@
 import React, { useState } from "react";
-import "bootstrap/dist/css/bootstrap.min.css";
-import "../styles/pages/Login.css"; 
-import logo from "../assets/logo.png";
+import "../styles/pages/ForgotPassword.css";
+import logo from "../assets/logo1.png";
 
 function ForgotPassword() {
+  const [email, setEmail] = useState("");
+
   return (
-    <div className="login-container d-flex">
-      {/* Lado esquerdo */}
-      <div className="login-left d-flex flex-column justify-content-center align-items-center text-center text-white">
-        <div className="overlay"></div>
-        <div className="login-logo">
-          <img src={logo} alt="Startônomo" className="logo-img" />
-          <h2 className="mt-3">STARTÔNOMO</h2>
-        </div>
+    <div className="forgot-container">
+
+      <div className="forgot-icon-area">
+        <img src={logo} alt="Ícone" className="tools-icon" />
       </div>
 
-      {/* Lado direito */}
-      <div className="login-right p-5">
-        <h3 className="login-title mb-4">Recuperar Senha</h3>
+      <div className="forgot-card">
+        <p className="forgot-text">
+          Esqueceu sua senha? Não tem problema. Nos informe seu endereço de e-mail e te enviaremos um link para redefinir a senha. Assim você poderá escolher uma nova senha para a sua conta.
+        </p> 
 
-        <form className="row g-3">
-          <div className="col-12">
-            <label className="form-label login-label">E-mail</label>
-            <input
-              type="email"
-              className="form-control"
-              placeholder="Digite seu e-mail cadastrado"
-            />
-          </div>
+        <form>
+          <label className="forgot-label">E-mail</label>
+          <input
+            type="email"
+            className="forgot-input"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
 
-          <div className="col-12 mt-4 text-center">
-            <button type="submit" className="btn btn-primary login-btn">
-              Enviar link de recuperação
-            </button>
-          </div>
-
-          <div className="col-12 text-center mt-3">
-            <small>
-              Lembrou a senha? <a href="/login">Voltar ao login</a>
-            </small>
-          </div>
+          <button type="submit" className="forgot-btn">
+            Enviar
+          </button>
         </form>
+      </div>
 
-        <footer className="text-center mt-4 text-muted small">
-          Developed by 3rd AMS
-        </footer>
+      <div className="forgot-footer">
+        Developed by 3rd AMS
       </div>
     </div>
   );

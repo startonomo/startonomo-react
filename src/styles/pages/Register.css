@@ -1,101 +1,160 @@
 .register-container {
   height: 100vh;
+  width: 100%;
   display: flex;
-  flex-direction: row;
+  overflow: hidden;
 }
 
 .register-left {
-  width: 50%;
-  background: url("../../assets/logo.png") center center / cover no-repeat;
+  display: none; 
   position: relative;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+@media (min-width: 992px) {
+  .register-left {
+    display: flex;
+    width: 45%;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+  }
 }
 
 .register-left .overlay {
   position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(20, 20, 20, 0.5);
-}
-
-.register-logo {
-  position: relative;
+  background-color: rgba(0, 0, 0, 0.4);
   z-index: 1;
 }
 
-.logo-img {
-  width: 100px;
+.register-logo {
+  z-index: 2;
 }
 
 .register-right {
-  width: 50%;
+  width: 100%;
   background-color: #fff;
   display: flex;
-  flex-direction: column;
   justify-content: center;
   align-items: center;
+  overflow-y: auto;
+}
+
+@media (min-width: 992px) {
+  .register-right {
+    width: 55%;
+  }
+}
+
+.register-content {
+  width: 100%;
+  max-width: 700px;
+  padding: 40px;
 }
 
 .register-title {
-  color: #9a6c00;
-  font-weight: 500;
-  border-bottom: 2px solid #f4a300;
-  display: inline-block;
-  padding-bottom: 3px;
+  font-weight: 400;
+  color: #6c757d;
+  font-size: 1.5rem;
+  margin-bottom: 5px;
 }
 
-.register-btn {
-  background-color: #f18300;
-  border: none;
-  padding: 10px 40px;
-  border-radius: 6px;
+.title-underline {
+  width: 60px;
+  height: 2px;
+  background-color: #e07b00;
+  margin-top: 5px;
+  margin-bottom: 30px;
 }
 
-.register-btn:hover {
-  background-color: #e06e00;
+.input-custom {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  outline: none;
+  font-size: 0.9rem;
+  color: #555;
+  transition: border-color 0.3s;
+  background-color: #fff;
 }
 
-/* Toggle */
-.toggle-container {
+.input-custom:focus {
+  border-color: #e07b00;
+}
+
+.user-type-selection {
+  margin-top: 10px;
+  margin-bottom: 30px;
+}
+
+.toggle-item {
   display: flex;
   align-items: center;
-  gap: 15px;
-}
-
-.toggle {
-  width: 60px;
-  height: 30px;
-  background-color: #ccc;
-  border-radius: 15px;
-  position: relative;
+  margin-bottom: 10px;
   cursor: pointer;
-  transition: background 0.3s;
 }
 
-.toggle.right {
-  background-color: #f18300;
+.toggle-switch {
+  width: 40px;
+  height: 20px;
+  background-color: #ccc;
+  border-radius: 20px;
+  position: relative;
+  margin-right: 15px;
+  transition: background-color 0.3s;
 }
 
-.toggle .circle {
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 24px;
-  height: 24px;
+.toggle-circle {
+  width: 16px;
+  height: 16px;
+  background-color: white;
   border-radius: 50%;
-  background: white;
+  position: absolute;
+  top: 2px;
+  left: 2px;
   transition: left 0.3s;
 }
 
-.toggle.right .circle {
-  left: 33px;
+.toggle-item.active .toggle-switch {
+  background-color: #e07b00;
 }
 
-.toggle-container span {
+.toggle-item.active .toggle-circle {
+  left: 22px;
+}
+
+.toggle-label {
+  font-size: 0.9rem;
   color: #777;
-  font-size: 14px;
 }
 
-.toggle-container .active {
-  color: #f18300;
-  font-weight: bold;
+.toggle-item.active .toggle-label {
+  color: #e07b00;
+  font-weight: 500;
+}
+
+.custom-orange-btn {
+  background-color: #e07b00;
+  border: none;
+  color: white;
+  font-weight: 500;
+  padding: 12px;
+  width: 100%;
+  border-radius: 5px;
+  font-size: 1.1rem;
+  transition: background-color 0.3s;
+  max-width: 300px;
+}
+
+.custom-orange-btn:hover {
+  background-color: #c96d00;
 }
